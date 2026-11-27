@@ -77,8 +77,8 @@ Portable [Agent Skills](https://agentskills.io) with standalone Playwright runne
 Install either skill with the Agent Skills CLI, then run `npm install && npm run setup` inside the installed skill folder:
 
 ```sh
-npx skills add nandoblanco/site-audit
-npx skills add nandoblanco/verify-ui
+npx skills add nandoblanco/skill-site-audit
+npx skills add nandoblanco/skill-verify-ui
 ```
 
 ## Stack
@@ -99,5 +99,5 @@ npx skills add nandoblanco/verify-ui
 [local-tokens]: https://github.com/nandoblanco/opencode-local-tokens
 [relay-orchestration]: https://github.com/nandoblanco/opencode-relay-orchestration
 
-[site-audit]: https://github.com/nandoblanco/site-audit
-[verify-ui]: https://github.com/nandoblanco/verify-ui
+[site-audit]: https://github.com/nandoblanco/skill-site-audit
+[verify-ui]: https://github.com/nandoblanco/skill-verify-ui
