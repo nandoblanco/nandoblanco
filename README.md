@@ -83,6 +83,14 @@ code --install-extension nandoBlanco.localhost-opener
 code --install-extension nandoBlanco.wrike-tasks
 ```
 
+## Self-hosted tools
+
+Standalone utilities you can run locally or on a VPS.
+
+| Tool                                       | What it does                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| :----------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **[tiktok-to-youtube][tiktok-to-youtube]** | **Self-hosted web queue that turns TikTok video links into YouTube Shorts.** Runs locally or on a Linux VPS behind Tailscale Serve, Caddy, or Nginx with loopback-only binding, fragment-key session auth, a persistent SQLite queue, duplicate URL and video ID protection, Shorts duration and aspect-ratio checks, bundled `imageio-ffmpeg` H.264/AAC MP4 conversion, caption/creator-credit preservation, resumable YouTube Data API v3 uploads, and optional `cookies.txt` / proxy support for VPS hosts. |
+
 ## Stack
 
 - **Languages & runtimes:** JavaScript, TypeScript, Bun, Node.js, PHP, Python, PowerShell, SQL
@@ -101,3 +109,4 @@ code --install-extension nandoBlanco.wrike-tasks
 [relay-orchestration]: https://github.com/nandoblanco/opencode-relay-orchestration
 [site-audit]: https://github.com/nandoblanco/skill-site-audit
 [verify-ui]: https://github.com/nandoblanco/skill-verify-ui
+[tiktok-to-youtube]: https://github.com/nandoblanco/tiktok-to-youtube
