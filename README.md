@@ -65,6 +65,22 @@ code --install-extension nandoBlanco.localhost-opener
 code --install-extension nandoBlanco.wrike-tasks
 ```
 
+## Agent skills
+
+Portable [Agent Skills](https://agentskills.io) with standalone Playwright runners that work in OpenCode, Claude Code, Codex, Cursor, or directly from the terminal.
+
+| Skill | What it does |
+| :--- | :--- |
+| **[site-audit][site-audit]** | **Read-only Playwright site, page, and WCAG AAA accessibility auditor.** Crawls up to 30 same-origin pages (or audits a single page or local `file://` file) at desktop (`1440px`) and mobile (`375px`), runs WCAG 2.0/2.1/2.2 A/AA/AAA axe-core, captures Playwright `ariaSnapshot()` screen-reader trees, walks keyboard Tab focus, detects overflow, clipping, broken images, runtime errors, and design drift, and writes annotated screenshots, `report.md`, a self-contained `report.html`, and automatic recheck diffs. |
+| **[verify-ui][verify-ui]** | **Playwright edit-and-retest runner for targeted UI verification.** Opens a fresh Chromium context per viewport width to catch console/HTTP errors, horizontal overflow, clipped text and form values, and leaked runtime values (`undefined`, `NaN`, `[object Object]`), with declarative `--steps` interaction assertions, `--fault` network injection (`500`, `abort`, `malformed`, `empty`, `hang`, `slow:<ms>`), optional `--a11y` WCAG AAA checks, and `--ref` side-by-side mockup comparison sheets. |
+
+Install either skill with the Agent Skills CLI, then run `npm install && npm run setup` inside the installed skill folder:
+
+```sh
+npx skills add nandoblanco/site-audit
+npx skills add nandoblanco/verify-ui
+```
+
 ## Stack
 
 - **Languages & runtimes:** JavaScript, TypeScript, Bun, Node.js, PHP, Python, PowerShell, SQL
@@ -82,3 +98,6 @@ code --install-extension nandoBlanco.wrike-tasks
 [local-backup]: https://github.com/nandoblanco/opencode-local-backup
 [local-tokens]: https://github.com/nandoblanco/opencode-local-tokens
 [relay-orchestration]: https://github.com/nandoblanco/opencode-relay-orchestration
+
+[site-audit]: https://github.com/nandoblanco/site-audit
+[verify-ui]: https://github.com/nandoblanco/verify-ui
