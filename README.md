@@ -21,7 +21,7 @@ These plugins support **OpenCode Desktop and the TUI**, with Desktop panels and 
 | **[opencode-local-backup][local-backup]**               | **Automatic pre-edit file backups with a Desktop and TUI Manager** (`/backups`, `/restore`). Captures files through `execute.before` for `edit`, `write`, `patch`, `apply_patch`, and `multiedit`, resolves `<project-root>/.backups/`, and supports workspace discovery and configurable retention (`0` = never). Browse snapshots, filter results, preview unified diffs, and restore validated snapshots with an automatic pre-restore safety backup. Includes `backup_list` and `backup_restore` agent tools. Desktop: `Ctrl+Shift+B` opens or focuses the panel; `Ctrl+Alt+B` toggles it.                         |
 | **[opencode-local-tokens][local-tokens]**               | **Token auditing by project folder or tag, plus manual session handoff** (`/tokens`, `/handoff`). Find which projects consume the most tokens, sort the largest sessions, and inspect input, output, reasoning, and cache activity. Tag related work across folders and compare grouped totals in Desktop's `Per Tag` view. Model-context status helps identify when a conversation is getting full; handoff preserves structured working state and linked-history access for continuing in a fresh session. Preparation uses model tokens, and savings are not guaranteed. Desktop: `Ctrl+Shift+Y` opens Token Audit. |
 | **[opencode-relay-orchestration][relay-orchestration]** | **Multi-model brainstorm, plan, build, verify, and review orchestration** (`/relay`, `/relay-configure`, `/relay-status`, `/relay-retry`, `/relay-audit`). Coordinates dedicated `planner`, `builder`, `reviewer`, and read-only `explorer` models with brainstorm-first alignment, revision-bound human approval gates (`relay.approve`, `relay.signoff`, `relay.verify`, `relay.configure`), structural `allowedPaths` file-scope guards, plugin-verified changed-file manifests, pragmatic/strict review modes, inactivity watchdogs, automatic parent-chat stop/recovery alerts, automated command and Playwright verification with SHA-256 screenshot hashing, and redacted Markdown audit reports across TUI, Desktop, and Mobile chat. |
-| **[opencode-usage-balance][usage-balance]** (npm pending) | **Live provider balances and subscription quotas** (`/usage`, standalone CLI). Prepaid credit adapters for OpenRouter and DeepSeek, any JSON quota or balance endpoint, automatic Claude, Codex, and GitHub Copilot quota discovery from local sign-ins, and account cards in the `/usage` TUI modal, the Desktop panel and header pills, and the CLI. Provider-neutral documentation with a compatibility guide for legacy setups. |
+| **[opencode-usage-balance][usage-balance]** | **Live provider balances and subscription quotas** (`/usage`, standalone CLI). Prepaid credit adapters for OpenRouter and DeepSeek, any JSON quota or balance endpoint, the `usage-api` adapter for per-key usage endpoints with model breakdowns, automatic Claude, Codex, and GitHub Copilot quota discovery from local sign-ins, and account cards in the `/usage` TUI modal, the Desktop panel and header pills, and the CLI. Provider-neutral documentation with a compatibility guide. |
 
 Install any plugin from npm with OpenCode's plugin CLI:
 
@@ -31,12 +31,7 @@ opencode plugin add @nandoblanco/opencode-local-search
 opencode plugin add @nandoblanco/opencode-local-backup
 opencode plugin add @nandoblanco/opencode-local-tokens
 opencode plugin add @nandoblanco/opencode-relay-orchestration
-```
-
-Usage Balance is not on npm yet; install it from GitHub:
-
-```sh
-opencode plugin add github:nandoblanco/opencode-usage-balance
+opencode plugin add @nandoblanco/opencode-usage-balance
 ```
 
 Or add the packages you want to `~/.config/opencode/opencode.jsonc`. A single entry per package loads its server, TUI, and Desktop support:
