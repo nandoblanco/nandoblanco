@@ -44,14 +44,15 @@ Or add the packages you want to `~/.config/opencode/opencode.jsonc`. A single en
 		"@nandoblanco/opencode-local-search",
 		"@nandoblanco/opencode-local-backup",
 		"@nandoblanco/opencode-local-tokens",
-		"@nandoblanco/opencode-relay-orchestration"
+		"@nandoblanco/opencode-relay-orchestration",
+		"@nandoblanco/opencode-usage-balance"
 	]
 }
 ```
 
 Desktop Managers stay open as side panels during a session and use a dialog when no session is active. No separate `cli.json` plugin entries are needed for this setup.
 
-In Tokens, prompt-cache countdown alerts are off by default; see the [Tokens README][local-tokens] for configuration and verification limits. Relay Orchestration stays inactive until you run `/relay-configure` or `/relay <task>`; see the [Relay Orchestration README][relay-orchestration] for role setup and verification checks.
+In Tokens, prompt-cache countdown alerts are off by default; see the [Tokens README][local-tokens] for configuration and verification limits. Relay Orchestration stays inactive until you run `/relay-configure` or `/relay <task>`; see the [Relay Orchestration README][relay-orchestration] for role setup and verification checks. Usage Balance discovers Claude, Codex, and GitHub Copilot quotas with no configuration; key-based providers are set in `~/.config/opencode/usage-providers.json`, documented in the [Usage Balance README][usage-balance].
 
 ## Agent skills
 
