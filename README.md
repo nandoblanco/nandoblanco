@@ -69,22 +69,19 @@ npx skills add nandoblanco/skill-verify-ui
 
 ## VS Code extensions
 
-Open-sourced on GitHub. Localhost Opener and Wrike Tasks are also published on the [VS Code Marketplace][vscode-marketplace]; Cascade CMS Sync is installed from a packaged VSIX.
+Published on the [VS Code Marketplace][vscode-marketplace] and open-sourced on GitHub.
 
 | Extension                                                                     | What it does                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | :---------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | **[Localhost Opener][localhost-opener]** ([Marketplace][localhost-opener-mp]) | **Local web server URL mapper and live-reloading split preview** for MAMP, XAMPP, WampServer, Laragon, and Apache/Nginx. Maps files to `http://localhost/...` URLs via longest-prefix document root matching (`localhostOpener.addRoot` native folder picker), launches them in your browser with one click from the Activity Bar (`Ctrl+Alt+O`), and opens VS Code's Integrated Browser in a side split (`Ctrl+Alt+L`) that automatically hard-reloads past the HTTP cache whenever you save any mapped `.html`, `.css`, `.js`, or `.php` file.                                                                                                              |
 | **[Wrike Tasks][wrike-tasks]** ([Marketplace][wrike-tasks-mp])                | **Wrike REST API v4 task manager** that brings your assigned queue directly into VS Code. Features a split Activity Bar (`Recent & Starred (20)` and `Clients` with ancestor folder resolution across `parentIds` and `superParentIds`), task and client starring, stem- and typo-tolerant fuzzy search, custom workflow status updates, a comment composer with `@mention` autocomplete, manual time logging and a live Status Bar stopwatch timer (`POST /tasks/{id}/timelogs`), one-click `Copy in Markdown` export (metadata, logged time, description, and comment thread), and OAuth 2.0 (Google/SSO) + Permanent Token auth stored in the OS keychain. |
-| **[Cascade CMS Sync][cascade-cms-sync]** | **Cascade CMS development sync in VS Code.** Pull and push editable formats, templates, text files, and system definitions with native diffs, conflict and merge review, and pre-push snapshots. Includes read-only page/block XML references and strict pre-download file filtering with SVG and calendar support. Install from the repository's packaged VSIX. |
 
-Install Localhost Opener or Wrike Tasks from the Marketplace or with one command:
+Install from the Marketplace or with one command:
 
 ```sh
 code --install-extension nandoBlanco.localhost-opener
 code --install-extension nandoBlanco.wrike-tasks
 ```
-
-For Cascade CMS Sync, download the latest packaged VSIX from the [repository][cascade-cms-sync] and use **Extensions: Install from VSIX** in VS Code.
 
 ## Self-hosted tools
 
@@ -104,7 +101,6 @@ Standalone utilities you can run locally or on a VPS.
 [localhost-opener]: https://github.com/nandoblanco/vscode-localhost-opener
 [localhost-opener-mp]: https://marketplace.visualstudio.com/items?itemName=nandoBlanco.localhost-opener
 [wrike-tasks]: https://github.com/nandoblanco/vscode-wrike-tasks
-[cascade-cms-sync]: https://github.com/nandoblanco/cascade-cms-sync
 [wrike-tasks-mp]: https://marketplace.visualstudio.com/items?itemName=nandoBlanco.wrike-tasks
 [local-memory]: https://github.com/nandoblanco/opencode-local-memory
 [local-search]: https://github.com/nandoblanco/opencode-local-search
