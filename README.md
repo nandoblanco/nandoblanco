@@ -12,7 +12,7 @@ I'm constantly updating my workflow and came up with a few helpers I'd like to s
 
 ## OpenCode plugins
 
-These plugins support **OpenCode Desktop and the TUI**, with Desktop panels and terminal popups. Browsing, searching, and managing local data in Memory, Search, Backup, and Tokens do not make LLM calls. Memory downloads its embedding model on first use, then runs inference locally on your CPU; manual session handoff in Tokens uses model tokens. Relay Orchestration coordinates configured models when you invoke `/relay`, while its status and audit panels run locally without a model turn.
+These plugins support **OpenCode Desktop and the TUI**, with Desktop panels and terminal popups. Browsing, searching, managing local data in Memory, Search, Backup, and Tokens, and checking balances in Usage Balance do not make LLM calls. Memory downloads its embedding model on first use, then runs inference locally on your CPU; manual session handoff in Tokens uses model tokens. Relay Orchestration coordinates configured models when you invoke `/relay`, while its status and audit panels run locally without a model turn.
 
 | Plugin                                                  | What it does                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | :------------------------------------------------------ | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -21,6 +21,7 @@ These plugins support **OpenCode Desktop and the TUI**, with Desktop panels and 
 | **[opencode-local-backup][local-backup]**               | **Automatic pre-edit file backups with a Desktop and TUI Manager** (`/backups`, `/restore`). Captures files through `execute.before` for `edit`, `write`, `patch`, `apply_patch`, and `multiedit`, resolves `<project-root>/.backups/`, and supports workspace discovery and configurable retention (`0` = never). Browse snapshots, filter results, preview unified diffs, and restore validated snapshots with an automatic pre-restore safety backup. Includes `backup_list` and `backup_restore` agent tools. Desktop: `Ctrl+Shift+B` opens or focuses the panel; `Ctrl+Alt+B` toggles it.                         |
 | **[opencode-local-tokens][local-tokens]**               | **Token auditing by project folder or tag, plus manual session handoff** (`/tokens`, `/handoff`). Find which projects consume the most tokens, sort the largest sessions, and inspect input, output, reasoning, and cache activity. Tag related work across folders and compare grouped totals in Desktop's `Per Tag` view. Model-context status helps identify when a conversation is getting full; handoff preserves structured working state and linked-history access for continuing in a fresh session. Preparation uses model tokens, and savings are not guaranteed. Desktop: `Ctrl+Shift+Y` opens Token Audit. |
 | **[opencode-relay-orchestration][relay-orchestration]** | **Multi-model brainstorm, plan, build, verify, and review orchestration** (`/relay`, `/relay-configure`, `/relay-status`, `/relay-retry`, `/relay-audit`). Coordinates dedicated `planner`, `builder`, `reviewer`, and read-only `explorer` models with brainstorm-first alignment, revision-bound human approval gates (`relay.approve`, `relay.signoff`, `relay.verify`, `relay.configure`), structural `allowedPaths` file-scope guards, plugin-verified changed-file manifests, pragmatic/strict review modes, inactivity watchdogs, automatic parent-chat stop/recovery alerts, automated command and Playwright verification with SHA-256 screenshot hashing, and redacted Markdown audit reports across TUI, Desktop, and Mobile chat. |
+| **[opencode-usage-balance][usage-balance]** (npm pending) | **Live provider balances and subscription quotas** (`/usage`, standalone CLI). Prepaid credit adapters for OpenRouter and DeepSeek, any JSON quota or balance endpoint, automatic Claude, Codex, and GitHub Copilot quota discovery from local sign-ins, and account cards in the `/usage` TUI modal, the Desktop panel and header pills, and the CLI. Provider-neutral documentation with a compatibility guide for legacy setups. |
 
 Install any plugin from npm with OpenCode's plugin CLI:
 
@@ -30,6 +31,12 @@ opencode plugin add @nandoblanco/opencode-local-search
 opencode plugin add @nandoblanco/opencode-local-backup
 opencode plugin add @nandoblanco/opencode-local-tokens
 opencode plugin add @nandoblanco/opencode-relay-orchestration
+```
+
+Usage Balance is not on npm yet; install it from GitHub:
+
+```sh
+opencode plugin add github:nandoblanco/opencode-usage-balance
 ```
 
 Or add the packages you want to `~/.config/opencode/opencode.jsonc`. A single entry per package loads its server, TUI, and Desktop support:
@@ -107,6 +114,7 @@ Standalone utilities you can run locally or on a VPS.
 [local-backup]: https://github.com/nandoblanco/opencode-local-backup
 [local-tokens]: https://github.com/nandoblanco/opencode-local-tokens
 [relay-orchestration]: https://github.com/nandoblanco/opencode-relay-orchestration
+[usage-balance]: https://github.com/nandoblanco/opencode-usage-balance
 [site-audit]: https://github.com/nandoblanco/skill-site-audit
 [verify-ui]: https://github.com/nandoblanco/skill-verify-ui
 [tiktok-to-youtube]: https://github.com/nandoblanco/tiktok-to-youtube
