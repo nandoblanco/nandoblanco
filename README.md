@@ -19,17 +19,17 @@ These plugins support **OpenCode Desktop and the TUI**, with Desktop panels and 
 | **[opencode-local-memory][local-memory]**               | **Persistent memory with a Desktop and TUI Manager** (`/memory`). Stores facts and session checkpoints as local Markdown, automatically recalls relevant facts before each turn, and searches with local `all-MiniLM-L6-v2` CPU embeddings. Add, edit, delete, pin core memories, import sessions, and filter results from the Manager. Desktop: `Ctrl+Shift+M` opens or focuses the panel; `Ctrl+Alt+M` toggles it.                                                                                                                                                                                                   |
 | **[opencode-local-search][local-search]**               | **Replaces OpenCode Desktop's built-in session search**, including its titlebar, vertical-tabs, Home, and Search sessions dialog entry points. Searches local conversation titles, messages, tool calls, shell output, and file paths with multi-term AND ranking, `"exact phrase"`, `/regex/i`, `~fuzzy`, typo fallback, and inline filters. Results include previews and navigation to matched messages. Also adds `/search` in the TUI while preserving `/sessions`. Desktop: `Ctrl+Shift+F` opens or focuses the panel; `Ctrl+Alt+F` toggles it.                                                                   |
 | **[opencode-local-backup][local-backup]**               | **Automatic pre-edit file backups with a Desktop and TUI Manager** (`/backups`, `/restore`). Captures files through `execute.before` for `edit`, `write`, `patch`, `apply_patch`, and `multiedit`, resolves `<project-root>/.backups/`, and supports workspace discovery and configurable retention (`0` = never). Browse snapshots, filter results, preview unified diffs, and restore validated snapshots with an automatic pre-restore safety backup. Includes `backup_list` and `backup_restore` agent tools. Desktop: `Ctrl+Shift+B` opens or focuses the panel; `Ctrl+Alt+B` toggles it.                         |
-| **[opencode-token-audit][token-audit]**               | **Token auditing by project folder or tag, plus manual session handoff** (`/tokens`, `/handoff`). Find which projects consume the most tokens, sort the largest sessions, and inspect input, output, reasoning, and cache activity. Tag related work across folders and compare grouped totals in Desktop's `Per Tag` view. Model-context status helps identify when a conversation is getting full; handoff preserves structured working state and linked-history access for continuing in a fresh session. Preparation uses model tokens, and savings are not guaranteed. Desktop: `Ctrl+Shift+Y` opens Token Audit. |
+| **[opencode-token-audit][token-audit]**               | **Token auditing by project folder, model, or tag, plus manual session handoff** (`/tokens`, `/handoff`). Find which projects consume the most tokens, sort the largest sessions, and inspect input, output, reasoning, and cache activity. Compare exact per-model totals and grouped tagged sessions in Desktop's `Per Model` and `Per Tag` views, with last-used dates and session drill-down. Model-context status helps identify when a conversation is getting full; handoff preserves structured working state and linked-history access for continuing in a fresh session. Preparation uses model tokens, and savings are not guaranteed. Desktop: `Ctrl+Shift+Y` opens Token Audit. |
 | **[opencode-relay-orchestration][relay-orchestration]** | **Multi-model brainstorm, plan, build, verify, and review orchestration** (`/relay`, `/relay-configure`, `/relay-status`, `/relay-retry`, `/relay-audit`). Coordinates dedicated `planner`, `builder`, `reviewer`, and read-only `explorer` models with brainstorm-first alignment, revision-bound human approval gates (`relay.approve`, `relay.signoff`, `relay.verify`, `relay.configure`), structural `allowedPaths` file-scope guards, plugin-verified changed-file manifests, pragmatic/strict review modes, inactivity watchdogs, automatic parent-chat stop/recovery alerts, automated command and Playwright verification with SHA-256 screenshot hashing, and redacted Markdown audit reports across TUI, Desktop, and Mobile chat. |
 | **[opencode-usage-balance][usage-balance]** | **Live provider balances and subscription quotas** (`/usage`, standalone CLI). Prepaid credit adapters for OpenRouter and DeepSeek, any JSON quota or balance endpoint, the `usage-api` adapter for per-key usage endpoints with model breakdowns, automatic Claude, Codex, and GitHub Copilot quota discovery from local sign-ins, and account cards in the `/usage` TUI modal, the Desktop panel and header pills, and the CLI. Provider-neutral documentation with a compatibility guide. |
 
-Install any plugin from npm with OpenCode's plugin CLI:
+Install plugins from npm with OpenCode's plugin CLI:
 
 ```sh
 opencode plugin add @nandoblanco/opencode-local-memory
 opencode plugin add @nandoblanco/opencode-local-search
 opencode plugin add @nandoblanco/opencode-local-backup
-opencode plugin add @nandoblanco/opencode-local-tokens
+opencode plugin add @nandoblanco/opencode-token-audit
 opencode plugin add @nandoblanco/opencode-relay-orchestration
 opencode plugin add @nandoblanco/opencode-usage-balance
 ```
@@ -43,7 +43,7 @@ Or add the packages you want to `~/.config/opencode/opencode.jsonc`. A single en
 		"@nandoblanco/opencode-local-memory",
 		"@nandoblanco/opencode-local-search",
 		"@nandoblanco/opencode-local-backup",
-		"@nandoblanco/opencode-local-tokens",
+		"@nandoblanco/opencode-token-audit",
 		"@nandoblanco/opencode-relay-orchestration",
 		"@nandoblanco/opencode-usage-balance"
 	]
@@ -52,9 +52,9 @@ Or add the packages you want to `~/.config/opencode/opencode.jsonc`. A single en
 
 Desktop Managers stay open as side panels during a session and use a dialog when no session is active. No separate `cli.json` plugin entries are needed for this setup.
 
-Token Audit's GitHub repository is now `opencode-token-audit`. Until the renamed npm package is published, use the existing `@nandoblanco/opencode-local-tokens` package shown above.
+Token Audit is available on npm as `@nandoblanco/opencode-token-audit`, starting with version `0.1.4`. Source and release notes are in [its GitHub repository][token-audit].
 
-In Token Audit (formerly `opencode-local-tokens`), prompt-cache countdown alerts are off by default; see the [Token Audit README][token-audit] for configuration and verification limits. The `/tokens` and `/handoff` commands and `Ctrl+Shift+Y` shortcut are unchanged. Relay Orchestration stays inactive until you run `/relay-configure` or `/relay <task>`; see the [Relay Orchestration README][relay-orchestration] for role setup and verification checks. Usage Balance discovers Claude, Codex, and GitHub Copilot quotas with no configuration; key-based providers are set in `~/.config/opencode/usage-providers.json`, documented in the [Usage Balance README][usage-balance].
+In Token Audit, prompt-cache countdown alerts are off by default; see the [Token Audit README][token-audit] for configuration and verification limits. The `/tokens` and `/handoff` commands and `Ctrl+Shift+Y` shortcut are unchanged. Relay Orchestration stays inactive until you run `/relay-configure` or `/relay <task>`; see the [Relay Orchestration README][relay-orchestration] for role setup and verification checks. Usage Balance discovers Claude, Codex, and GitHub Copilot quotas with no configuration; key-based providers are set in `~/.config/opencode/usage-providers.json`, documented in the [Usage Balance README][usage-balance].
 
 ## Agent skills
 
