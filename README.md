@@ -72,6 +72,8 @@ npx skills add nandoblanco/skill-site-audit
 npx skills add nandoblanco/skill-verify-ui
 ```
 
+Both runners require Node.js 22.20+. For standalone use without registering an Agent Skill, install `@nandoblanco/site-audit` or `@nandoblanco/verify-ui` from npm, then run `npx playwright install chromium`. See each skill's README for its runner command.
+
 ## VS Code extensions
 
 Published on the [VS Code Marketplace][vscode-marketplace] and open-sourced on GitHub.
