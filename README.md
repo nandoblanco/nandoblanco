@@ -62,17 +62,17 @@ Portable [Agent Skills](https://agentskills.io) with standalone Playwright runne
 
 | Skill                        | What it does                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | :--------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **[site-audit][site-audit]** | **Read-only Playwright site, page, and WCAG AAA accessibility auditor.** Crawls up to 30 same-origin pages (or audits a single page or local `file://` file) at desktop (`1440px`) and mobile (`375px`), runs WCAG 2.0/2.1/2.2 A/AA/AAA axe-core, captures Playwright `ariaSnapshot()` screen-reader trees, walks keyboard Tab focus, detects overflow, clipping, broken images, runtime errors, and design drift, and writes annotated screenshots, `report.md`, a self-contained `report.html`, and automatic recheck diffs. |
-| **[verify-ui][verify-ui]**   | **Playwright edit-and-retest runner for targeted UI verification.** Opens a fresh Chromium context per viewport width to catch console/HTTP errors, horizontal overflow, clipped text and form values, and leaked runtime values (`undefined`, `NaN`, `[object Object]`), with declarative `--steps` interaction assertions, `--fault` network injection (`500`, `abort`, `malformed`, `empty`, `hang`, `slow:<ms>`), optional `--a11y` WCAG AAA checks, and `--ref` side-by-side mockup comparison sheets.                    |
+| **[ui-audit][ui-audit]** | **Read-only Playwright frontend quality and accessibility auditor.** Crawls up to 30 same-origin pages (or audits a single page or local `file://` file) at desktop (`1440px`) and mobile (`375px`), runs WCAG 2.0/2.1/2.2 A/AA/AAA axe-core, captures Playwright `ariaSnapshot()` accessibility trees, walks keyboard Tab focus, detects overflow, clipping, broken images, runtime errors, and design drift, and writes annotated screenshots, `report.md`, a self-contained `report.html`, and automatic recheck diffs. |
+| **[ui-fix-loop][ui-fix-loop]**   | **Playwright test, inspect, fix, and retest workflow for targeted UI changes.** The agent runs a single-pass verifier in a fresh Chromium context per viewport width to catch console/HTTP errors, horizontal overflow, clipped text and form values, and leaked runtime values (`undefined`, `NaN`, `[object Object]`), with declarative `--steps` interaction assertions, `--fault` network injection (`500`, `abort`, `malformed`, `empty`, `hang`, `slow:<ms>`), optional `--a11y` WCAG AAA checks, and `--ref` side-by-side mockup comparison sheets.                    |
 
 Install either skill with the Agent Skills CLI, then run `npm install && npm run setup` inside the installed skill folder:
 
 ```sh
-npx skills add nandoblanco/skill-site-audit
-npx skills add nandoblanco/skill-verify-ui
+npx skills add nandoblanco/skill-ui-audit
+npx skills add nandoblanco/skill-ui-fix-loop
 ```
 
-Both runners require Node.js 22.20+. For standalone use without registering an Agent Skill, install `@nandoblanco/site-audit` or `@nandoblanco/verify-ui` from npm, then run `npx playwright install chromium`. See each skill's README for its runner command.
+Both runners require Node.js 22.20+. For standalone use without registering an Agent Skill, npm accepted publication of `@nandoblanco/ui-audit@1.1.0` and `@nandoblanco/ui-fix-loop@1.1.0`, but registry availability is not yet verified. The earlier package names are `@nandoblanco/site-audit` and `@nandoblanco/verify-ui`. Run `npx playwright install chromium` after installing a runner. See each skill's README for its runner command.
 
 ## VS Code extensions
 
@@ -115,6 +115,6 @@ Standalone utilities you can run locally or on a VPS.
 [token-audit]: https://github.com/nandoblanco/opencode-token-audit
 [relay-orchestration]: https://github.com/nandoblanco/opencode-relay-orchestration
 [usage-balance]: https://github.com/nandoblanco/opencode-usage-balance
-[site-audit]: https://github.com/nandoblanco/skill-site-audit
-[verify-ui]: https://github.com/nandoblanco/skill-verify-ui
+[ui-audit]: https://github.com/nandoblanco/skill-ui-audit
+[ui-fix-loop]: https://github.com/nandoblanco/skill-ui-fix-loop
 [tiktok-to-youtube]: https://github.com/nandoblanco/tiktok-to-youtube
