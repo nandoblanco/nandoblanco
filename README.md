@@ -58,25 +58,29 @@ In Token Audit, prompt-cache countdown alerts are off by default; see the [Token
 
 ## Agent skills
 
-Portable [Agent Skills](https://agentskills.io) with standalone Playwright runners that work in OpenCode, Claude Code, Codex, Cursor, or directly from the terminal.
+Portable [Agent Skills](https://agentskills.io) with standalone Node.js runners that work in OpenCode, Claude Code, Codex, Cursor, or directly from the terminal.
 
 | Skill                        | What it does                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | :--------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **[ui-audit][ui-audit]** | **Read-only Playwright frontend quality and accessibility auditor.** Crawls up to 30 same-origin pages (or audits a single page or local `file://` file) at desktop (`1440px`) and mobile (`375px`), runs WCAG 2.0/2.1/2.2 A/AA/AAA axe-core, captures Playwright `ariaSnapshot()` accessibility trees, walks keyboard Tab focus, detects overflow, clipping, broken images, runtime errors, and design drift, and writes annotated screenshots, `report.md`, a self-contained `report.html`, and automatic recheck diffs. |
 | **[ui-fix-loop][ui-fix-loop]**   | **Playwright test, inspect, fix, and retest workflow for targeted UI changes.** The agent runs a single-pass verifier in a fresh Chromium context per viewport width to catch console/HTTP errors, horizontal overflow, clipped text and form values, and leaked runtime values (`undefined`, `NaN`, `[object Object]`), with declarative `--steps` interaction assertions, `--fault` network injection (`500`, `abort`, `malformed`, `empty`, `hang`, `slow:<ms>`), optional `--a11y` WCAG AAA checks, and `--ref` side-by-side mockup comparison sheets.                    |
+| **[video-report][video-report]** | **TikTok and YouTube video or channel report generator.** Uses a zero-dependency Node.js runner wrapping `yt-dlp` and `ffmpeg` to preview channels (`--list-only`, `--limit`, `--match`), pull cleaned timestamped transcripts (with optional local `faster-whisper` fallback via `uv`), extract full-resolution keyframes and 5x3 contact sheets into a resumable `manifest.json`, and compile per-video and consolidated Markdown reports with embedded screenshots and verbatim on-screen code, CSS, formulas, or data. |
 
-Install either skill with the Agent Skills CLI, then run `npm install && npm run setup` inside the installed skill folder:
+Install a skill with the Agent Skills CLI (for `ui-audit` and `ui-fix-loop`, also run `npm install && npm run setup` inside the installed skill folder):
 
 ```sh
 npx skills add nandoblanco/skill-ui-audit
 npx skills add nandoblanco/skill-ui-fix-loop
+npx skills add nandoblanco/skill-video-report
 ```
 
-Both runners require Node.js 22.20+. For standalone use without registering an Agent Skill, npm accepted publication of `@nandoblanco/ui-audit@1.1.0` and `@nandoblanco/ui-fix-loop@1.1.0`, but registry availability is not yet verified. The earlier package names are `@nandoblanco/site-audit` and `@nandoblanco/verify-ui`. Run `npx playwright install chromium` after installing a runner. See each skill's README for its runner command.
+The `ui-audit` and `ui-fix-loop` Playwright runners require Node.js 22.20+ and are also published on npm for standalone use as `@nandoblanco/ui-audit` (`1.1.0`) and `@nandoblanco/ui-fix-loop` (`1.1.0`) (earlier package names: `@nandoblanco/site-audit` and `@nandoblanco/verify-ui`); run `npx playwright install chromium` after installing either runner. `video-report` requires Node.js 22+, `yt-dlp`, and `ffmpeg`/`ffprobe` (plus optional `uv` for `--whisper`). See each skill's README for its runner command.
 
 ## VS Code extensions
 
 Published on the [VS Code Marketplace][vscode-marketplace] and open-sourced on GitHub.
+
+Localhost Opener's browser and split-preview right-click actions stay together in a shared utility section, separate from VS Code's built-in navigation commands. Toolbar buttons and shortcuts are unchanged.
 
 | Extension                                                                     | What it does                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | :---------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -117,4 +121,5 @@ Standalone utilities you can run locally or on a VPS.
 [usage-balance]: https://github.com/nandoblanco/opencode-usage-balance
 [ui-audit]: https://github.com/nandoblanco/skill-ui-audit
 [ui-fix-loop]: https://github.com/nandoblanco/skill-ui-fix-loop
+[video-report]: https://github.com/nandoblanco/skill-video-report
 [tiktok-to-youtube]: https://github.com/nandoblanco/tiktok-to-youtube
